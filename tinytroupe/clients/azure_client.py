@@ -22,11 +22,15 @@ class AzureClient(OpenAIClient):
         super().__init__(cache_api_calls, cache_file_name)
 
     @config_manager.config_defaults(timeout="timeout")
-    def _setup_from_config(self, timeout=None):
+    def _setup_from_config(self, timeout=None, model=None):
         """
         Sets up the Azure OpenAI Service API configurations for this client,
         including the API endpoint and key.
+
+        ``model`` is accepted because ``send_message`` passes it. Azure uses
+        the deployment configured on the endpoint, not this id.
         """
+        del model
         # Create httpx client with proper timeouts to prevent hanging
         # This ensures timeouts work at ALL levels: connection, read, write, pool
         httpx_client = httpx.Client(

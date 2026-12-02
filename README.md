@@ -205,9 +205,10 @@ To run the library, you need:
   - [Git](https://git-scm.com/downloads) for cloning the repository and for installing the library via `pip`.
   - Access to Azure OpenAI Service or Open AI GPT-4 APIs. You can get access to the Azure OpenAI Service [here](https://azure.microsoft.com/en-us/products/ai-services/openai-service), and to the OpenAI API [here](https://platform.openai.com/). 
       * For Azure OpenAI Service, you will need to set the `AZURE_OPENAI_KEY` and `AZURE_OPENAI_ENDPOINT` environment variables to your API key and endpoint, respectively.
-      * For OpenAI, you will need to set the `OPENAI_API_KEY` environment variable to your API key.
+      * For OpenAI, you will need to set the `OPENAI_API_KEY` environment variable to your API key. `OPENAI_BASE_URL` points that client at another OpenAI-compatible endpoint, such as a local proxy.
+      * For x.ai, set `MODEL=grok-4.7` and `XAI_API_KEY`. Those calls use `https://api.x.ai/v1` unless `XAI_BASE_URL` is set.
       * For example, on Linux/macOS: `export OPENAI_API_KEY=your-key-here`, or on Windows (PowerShell): `$env:OPENAI_API_KEY="your-key-here"`. To persist it, add it to your shell profile or use `setx OPENAI_API_KEY "your-key-here"` on Windows.
-  - By default, TinyTroupe `config.ini` is set to use OpenAI API with `gpt-5-mini` as the main model. The previous default (`gpt-4.1-mini`) is now considered legacy but is still expected to work. You can customize these values by including your own `config.ini` file in the same folder as the program or notebook you are running. An example of a `config.ini` file is provided in the [examples/](./examples/) folder.
+  - By default, TinyTroupe `config.ini` is set to use OpenAI with `gpt-6.2-sol` as the main, reasoning, and vision model (`reasoning_effort=xhigh`). `gpt-5-mini` and `gpt-4.1-mini` still work. Set `MODEL=grok-4.7` for x.ai. You can customize these values by including your own `config.ini` file in the same folder as the program or notebook you are running. An example of a `config.ini` file is provided in the [examples/](./examples/) folder.
 
 >[!IMPORTANT]
 > **Content Filters**: To ensure no harmful content is generated during simulations, it is strongly recommended to use content filters whenever available at the API level. In particular, **if using Azure OpenAI, there's extensive support for content moderation, and we urge you to use it.** For details about how to do so, please consult [the corresponding Azure OpenAI documentation](https://learn.microsoft.com/en-us/azure/ai-services/openai/concepts/content-filter). If content filters are in place, and an API call is rejected by them, the library will raise an exception, as it will be unable to proceed with the simulation at that point.
@@ -710,9 +711,9 @@ Key configuration sections include:
 - **[Logging]**: Log level configuration
 
 Models used by default:
-- `MODEL=gpt-5-mini`: Main text generation model for agent responses (previous default `gpt-4.1-mini` is now legacy but still supported)
+- `MODEL=gpt-6.2-sol`: Main text generation model for agent responses. `gpt-5-mini` and `gpt-4.1-mini` remain supported. `MODEL=grok-4.7` selects x.ai.
 - `EMBEDDING_MODEL=text-embedding-3-small`: For text similarity tasks
-- `REASONING_MODEL=o3-mini`: Used for detailed analyses and reasoning tasks (even more experimental -- not really recommended yet)
+- `REASONING_MODEL=gpt-6.2-sol`: Used for detailed analyses. Grok 4.5+ and GPT-6 send `reasoning_effort=xhigh`.
 
 We provide an example of a `config.ini` file, [./examples/config.ini](./examples/config.ini), which you can use as a template for your own, or just modify to run the examples.
 

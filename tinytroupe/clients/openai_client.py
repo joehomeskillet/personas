@@ -13,6 +13,11 @@ import tiktoken
 from openai import APITimeoutError, AzureOpenAI, OpenAI
 
 from tinytroupe import config_manager, utils
+from tinytroupe.clients.model_params import (
+    adapt_chat_params,
+    connection_for,
+    uses_reasoning_effort,
+)
 from tinytroupe.control import transactional
 
 logger = logging.getLogger("tinytroupe")
@@ -147,9 +152,12 @@ class OpenAIClient(LLMCacheBase):
             self._cached_calls = 0
 
     @config_manager.config_defaults(timeout="timeout")
-    def _setup_from_config(self, timeout=None):
+    def _setup_from_config(self, timeout=None, model=None):
         """
-        Sets up the OpenAI API configurations for this client.
+        Sets up the API client for this call.
+
+        Grok model ids use the x.ai endpoint and ``XAI_API_KEY``. Every other
+        model uses ``OPENAI_API_KEY`` and, when set, ``OPENAI_BASE_URL``.
         """
 
         # On Sept./Oct. 2025 I noticed that the OpenAI library was randomly hanging during requests,
@@ -168,10 +176,17 @@ class OpenAIClient(LLMCacheBase):
             )
         )
 
-        # we set max_retries to 0 because we do our own retrying with customized exponential backoff
-        self.client = OpenAI(
-            api_key=os.getenv("OPENAI_API_KEY"), max_retries=0, http_client=httpx_client
+        api_key, base_url = connection_for(
+            model, os.environ, config_manager.get("base_url")
         )
+        client_kwargs = {
+            "api_key": api_key,
+            "max_retries": 0,  # we do our own retrying with customized exponential backoff
+            "http_client": httpx_client,
+        }
+        if base_url:
+            client_kwargs["base_url"] = base_url
+        self.client = OpenAI(**client_kwargs)
 
     @config_manager.config_defaults(
         model="model",
@@ -252,8 +267,8 @@ class OpenAIClient(LLMCacheBase):
             # exponential backoff
             waiting_time = waiting_time * exponential_backoff_factor
 
-        # setup the OpenAI configurations for this client.
-        self._setup_from_config()
+        # setup the API client for this model (OpenAI or x.ai).
+        self._setup_from_config(model=model)
 
         # dedent the messages (field 'content' only) if needed (using textwrap)
         # Skip messages whose content is a list (multimodal content arrays).
@@ -405,29 +420,9 @@ class OpenAIClient(LLMCacheBase):
         Calls the OpenAI API with the given parameters. Subclasses should
         override this method to implement their own API calls.
         """
-        # adjust parameters depending on the model
-        if self._is_reasoning_model(model):
-            # Reasoning models have slightly different parameters
-            del chat_api_params["stream"]
-            del chat_api_params["temperature"]
-            del chat_api_params["top_p"]
-            del chat_api_params["frequency_penalty"]
-            del chat_api_params["presence_penalty"]
-
-            chat_api_params["max_completion_tokens"] = chat_api_params[
-                "max_completion_tokens"
-            ]
-            del chat_api_params["max_completion_tokens"]
-
-            chat_api_params["reasoning_effort"] = config_manager.get("reasoning_effort")
-
-        # gpt-5 only supports temperature=1.0 (default), so remove temperature param if not default
-        if "gpt-5" in model and "temperature" in chat_api_params:
-            if chat_api_params["temperature"] != 1.0:
-                logger.warning(
-                    f"gpt-5 only supports temperature=1.0, removing custom temperature={chat_api_params['temperature']}"
-                )
-                del chat_api_params["temperature"]
+        adapt_chat_params(
+            model, chat_api_params, config_manager.get("reasoning_effort")
+        )
 
         # To make the log cleaner, we remove the messages from the logged parameters
         logged_params = {k: v for k, v in chat_api_params.items() if k != "messages"}
@@ -457,7 +452,7 @@ class OpenAIClient(LLMCacheBase):
             return self.client.chat.completions.create(**chat_api_params)
 
     def _is_reasoning_model(self, model):
-        return "o1" in model or "o3" in model
+        return uses_reasoning_effort(model)
 
     def _raw_model_response_extractor(self, response):
         """
@@ -607,9 +602,9 @@ class OpenAIClient(LLMCacheBase):
                     "Token count: gpt-4 may update over time. Returning num tokens assuming gpt-4-0613."
                 )
                 return self._count_tokens(messages, model="gpt-4-0613")
-            elif "gpt-5" in model:
+            elif any(token in model.lower() for token in ("gpt-5", "gpt-6")) or model.lower().startswith("grok"):
                 logger.debug(
-                    "Token count: no info on GPT-5 tokenizer yet, so we are just reusing GPT-4's."
+                    "Token count: no dedicated tokenizer for this model, reusing GPT-4's."
                 )
                 return self._count_tokens(messages, model="gpt-4-0613")
             else:
