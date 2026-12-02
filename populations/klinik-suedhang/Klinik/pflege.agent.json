@@ -59,7 +59,8 @@
       "general": [
         "Dictates a quick note at the end of a round.",
         "Shares a ward PC with others.",
-        "Reads a report in 30 seconds before talking to a patient."
+        "Reads a report in 30 seconds before talking to a patient.",
+        "During an evening or weekend nursing shift, finds the latest handover note for the assigned synthetic case and shows the next shift where to find it."
       ]
     },
     "health": "Good.",

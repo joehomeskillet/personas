@@ -2,9 +2,9 @@
 
 Alle genannten Personen sind synthetische Testidentitäten. Die Gruppen ordnen die Persona-Aufgaben. Zugriffe ergeben sich aus den tatsächlich eingerichteten Berechtigungen des jeweiligen Testkontos. Im Testmaterial stehen ausschliesslich fiktive Personendaten.
 
-## Klinik – Versorgung und Patientendokumentation (15 Personas)
+## Klinik – Versorgung und Patientendokumentation (17 Personas)
 
-Diese Gruppe umfasst den klinischen Dokumentationsablauf und seine Fach- und Kontrollrollen. Insbesondere IT und Datenschutz behalten ihre jeweils geprüfte, begrenzte Sicht.
+Diese Gruppe umfasst den klinischen Dokumentationsablauf und seine Fach- und Kontrollrollen. Insbesondere IT und Datenschutz behalten ihre jeweils geprüfte, begrenzte Sicht. Die Pflege deckt auch die Abend- und Wochenendschichten ab.
 
 | Persona-ID | Name | Rolle |
 | --- | --- | --- |
@@ -23,8 +23,10 @@ Diese Gruppe umfasst den klinischen Dokumentationsablauf und seine Fach- und Kon
 | fachstelle_anmeldung_beratung | Lea Guggisberg | Fachmitarbeiterin Anmeldung und Beratung |
 | tagesklinik | Elena Marti | Pflegefachfrau Tagesklinik |
 | klinikapotheke | Florian Egger | Klinikapotheker |
+| sporttherapie | Lars Blaser | Sporttherapeut |
+| kunsttherapie | Mirjam Wenger | Kunsttherapeutin |
 
-## Klinik Services (12 Personas)
+## Klinik Services (15 Personas)
 
 Die fiktive Aufgabenteilung enthält eine gemeinsame Leitung für Technischen Dienst und Hausdienst sowie je eine operative Persona der beiden Dienste. CEO und weiteres GL-Mitglied erhalten eigene Aufgaben. HR-Unterlagen werden als vertrauliche Testfälle behandelt. Jede Persona-Datei nennt konkrete Beobachtungsaufgaben.
 
@@ -42,3 +44,14 @@ Die fiktive Aufgabenteilung enthält eine gemeinsame Leitung für Technischen Di
 | leitung_hotellerie | Nathalie Lüthi | Leiterin Hotellerie |
 | qualitaetsmanagement | Eva Stettler | Fachverantwortliche Qualitätsmanagement, Patientenbefragungen und Prozesse |
 | empfang | Fabian Bühler | Mitarbeiter Empfang |
+| buchhaltung | Yvonne Maurer | Sachbearbeiterin Buchhaltung |
+| patientenadministration | Ramona Jakob | Sachbearbeiterin Patientenadministration |
+| kueche | Tobias Gasser | Koch |
+
+## SAHAG (1 Persona)
+
+Die Werkstatt-Persona gehört zur Südhang Arbeitsintegration & Handels AG. Ihre Interviewaufgabe betrifft die Übergabe von Arbeitsunterlagen zu einem fiktiven Möbelauftrag. [USM Secondhand der SAHAG](https://secondhand.suedhang.ch/)
+
+| Persona-ID | Name | Rolle |
+| --- | --- | --- |
+| sahag_arbeitsintegration | Pascal Imhof | Arbeitsagoge Möbelwerkstatt |
