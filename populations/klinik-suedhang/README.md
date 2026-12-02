@@ -1,0 +1,44 @@
+# Ploudrli – Persona-Gruppen
+
+Alle genannten Personen sind synthetische Testidentitäten. Die Gruppen ordnen die Persona-Aufgaben. Zugriffe ergeben sich aus den tatsächlich eingerichteten Berechtigungen des jeweiligen Testkontos. Im Testmaterial stehen ausschliesslich fiktive Personendaten.
+
+## Klinik – Versorgung und Patientendokumentation (15 Personas)
+
+Diese Gruppe umfasst den klinischen Dokumentationsablauf und seine Fach- und Kontrollrollen. Insbesondere IT und Datenschutz behalten ihre jeweils geprüfte, begrenzte Sicht.
+
+| Persona-ID | Name | Rolle |
+| --- | --- | --- |
+| arzt_ambulant | Dr. med. Daniel Wyss | Arzt im Ambulatorium (Burgdorf und Bern) |
+| assistenzaerztin | Dr. Laura Keller | Assistenzaerztin Psychiatrie (Entzugsstation) |
+| chefarzt | Dr. Markus Brunner | Chefarzt / Leitender Arzt Psychiatrie und Suchtmedizin |
+| datenschutz | Dr. iur. Katrin Vogel | Datenschutzbeauftragte / Qualitaetsverantwortliche |
+| klinik_it | Thomas Gerber | IT-Verantwortlicher |
+| leitung_schreibdienst | Petra Zimmermann | Leitung Sekretariat / Schreibdienst |
+| pflege | Nadine Roth | Pflegefachperson (Entzugs- und Therapiestation) |
+| psychologe | lic. phil. Judith Frei | Psychologin / Psychotherapeutin (Suchttherapie) |
+| psychologe_ambulant | M.Sc. Claire Rochat | Psychologin / Psychotherapeutin im Ambulatorium (Biel) |
+| schreibkraft | Sandra Meier | Medizinische Sekretaerin (Sekretariat Klinik) |
+| schreibkraft_ambulant | Monika Steiner | Medizinische Sekretaerin, zentraler Schreibdienst der Ambulatorien (Bern) |
+| sozialarbeit | Reto Hofer | Sozialarbeiter / Berater (Sozialdienst, Suchtberatung, Nachsorge) |
+| fachstelle_anmeldung_beratung | Lea Guggisberg | Fachmitarbeiterin Anmeldung und Beratung |
+| tagesklinik | Elena Marti | Pflegefachfrau Tagesklinik |
+| klinikapotheke | Florian Egger | Klinikapotheker |
+
+## Klinik Services (12 Personas)
+
+Die fiktive Aufgabenteilung enthält eine gemeinsame Leitung für Technischen Dienst und Hausdienst sowie je eine operative Persona der beiden Dienste. CEO und weiteres GL-Mitglied erhalten eigene Aufgaben. HR-Unterlagen werden als vertrauliche Testfälle behandelt. Jede Persona-Datei nennt konkrete Beobachtungsaufgaben.
+
+| Persona-ID | Name | Rolle |
+| --- | --- | --- |
+| marketing_ci_ux | Vera Aeschlimann | Mitarbeiterin Marketing und Kommunikation |
+| technischer_dienst | Silvan Zbinden | Mitarbeiter Technischer Dienst |
+| sicherheitsbeauftragter | Adrian Moser | Sicherheitsbeauftragter |
+| leitung_technischer_dienst_hausdienst | Martin Künzi | Leiter Technischer Dienst und Hausdienst |
+| hausdienst | Selina Widmer | Mitarbeiterin Hausdienst |
+| ceo | Andreas Ammann | CEO / Geschäftsführer |
+| gl_mitglied | Corinne Loosli | Mitglied der Geschäftsleitung, Ressort Organisationsentwicklung |
+| hr | Joëlle Aebi | HR-Fachfrau |
+| controlling | Nils Bärtschi | Mitarbeiter Controlling |
+| leitung_hotellerie | Nathalie Lüthi | Leiterin Hotellerie |
+| qualitaetsmanagement | Eva Stettler | Fachverantwortliche Qualitätsmanagement, Patientenbefragungen und Prozesse |
+| empfang | Fabian Bühler | Mitarbeiter Empfang |
