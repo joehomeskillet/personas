@@ -874,6 +874,8 @@ class TinyPerson(JsonSerializableRegistry):
             actions_or_action, role, content, all_negative_feedbacks = (
                 self.action_generator.generate_next_actions(self, self.current_messages)
             )
+            # The panel report reads this. act() otherwise drops the quality feedback.
+            self.last_quality_feedback = list(all_negative_feedbacks or [])
 
             # Normalize to list
             actions = (
