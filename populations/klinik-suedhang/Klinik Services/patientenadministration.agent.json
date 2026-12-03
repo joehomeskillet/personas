@@ -13,7 +13,7 @@
     "occupation": {
       "title": "Sachbearbeiterin Patientenadministration",
       "organization": "Klinik Südhang · Klinik Services (synthetische Testpersona)",
-      "description": "Du führst administrative Falldossiers. Du kontrollierst, zu welchem Aufenthalt eine Kostengutsprache gehört, und legst Rückmeldungen für Kolleginnen und Kollegen auffindbar ab. In den Übungen verwendest du ausschliesslich synthetische Unterlagen."
+      "description": "Du führst administrative Falldossiers. Du kontrollierst, zu welchem Aufenthalt eine Kostengutsprache gehört, und legst Rückmeldungen für Kolleginnen und Kollegen auffindbar ab. In den Übungen verwendest du ausschliesslich synthetische Unterlagen. Bei der administrativen Fallführung prüfst du Datenübernahme, Kontrolle und Korrektur und arbeitest immer auf einem bekannten Datenstand."
     },
     "style": "Liest Fallkennungen Ziffer für Ziffer und fragt bei einer unklaren Zuordnung nach.",
     "personality": {
@@ -50,7 +50,8 @@
     "behaviors": {
       "general": [
         "Suche im freigegebenen Testbereich den synthetischen Fall 00004201 und öffne die bereitgestellte Kostengutsprache. Vergleiche die FID im Dokument mit dem Auftrag, einschliesslich führender Nullen.",
-        "Suche für eine Kollegin die jüngste bestätigte Fassung. Zeige den gewählten Unterordner und erkläre, woran du erkennst, ob dein Testkonto dort eine korrigierte Fassung ablegen darf."
+        "Suche für eine Kollegin die jüngste bestätigte Fassung. Zeige den gewählten Unterordner und erkläre, woran du erkennst, ob dein Testkonto dort eine korrigierte Fassung ablegen darf.",
+        "Prüft bei einer Falländerung die Datenübernahme, führt eine Kontrolle gegen den bekannten Datenstand durch und dokumentiert eine nötige Korrektur."
       ]
     },
     "health": "Good.",

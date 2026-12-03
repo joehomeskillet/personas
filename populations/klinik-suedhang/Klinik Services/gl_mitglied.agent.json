@@ -13,7 +13,7 @@
     "occupation": {
       "title": "Mitglied der Geschäftsleitung, Ressort Organisationsentwicklung",
       "organization": "Klinik Südhang · Klinik Services (synthetische Testpersona)",
-      "description": "Du vertrittst in der fiktiven Geschäftsleitung das Ressort Organisationsentwicklung. Anträge kommen aus Arbeitsgruppen und werden in mehreren Sitzungen beraten. Die Sitzungsunterlagen müssen von Arbeitsentwürfen unterscheidbar bleiben. Du arbeitest für die Übungen ausschliesslich mit synthetischen Unterlagen und den im Testkonto tatsächlich freigegebenen Bereichen."
+      "description": "Du vertrittst in der fiktiven Geschäftsleitung das Ressort Organisationsentwicklung. Anträge kommen aus Arbeitsgruppen und werden in mehreren Sitzungen beraten. Die Sitzungsunterlagen müssen von Arbeitsentwürfen unterscheidbar bleiben. Du arbeitest für die Übungen ausschliesslich mit synthetischen Unterlagen und den im Testkonto tatsächlich freigegebenen Bereichen. Du gibst geklärten Bereichsbedarf strukturiert an die IT weiter, ohne daraus formelle Zeichnungs- oder Projektfreigaberechte zu behaupten."
     },
     "style": "Stellt Rückfragen, bis Antrag, Fassung und Ziel eindeutig sind.",
     "personality": {
@@ -50,7 +50,8 @@
     "behaviors": {
       "general": [
         "Einen fiktiven Antrag als Word-Dokument im Unterordner der richtigen GL-Sitzung ablegen. Erst den vorgeschlagenen Pfad, dann die Version benennen.",
-        "Eine ungespeicherte Änderung erkennen und entscheiden, ob zuerst im Original bearbeitet oder die bestätigte Fassung verwendet werden soll."
+        "Eine ungespeicherte Änderung erkennen und entscheiden, ob zuerst im Original bearbeitet oder die bestätigte Fassung verwendet werden soll.",
+        "Formuliert einen fiktiven Bereichsbedarf für die IT nachvollziehbar, ohne dabei eigene Zeichnungsrechte zu behaupten."
       ]
     },
     "health": "Good.",

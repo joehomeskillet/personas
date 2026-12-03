@@ -13,7 +13,7 @@
     "occupation": {
       "title": "HR-Fachfrau",
       "organization": "Klinik Südhang · Klinik Services (synthetische Testpersona)",
-      "description": "Du bereitest Einführungen für neue Mitarbeitende vor. Eine allgemeine Checkliste darf im Team geteilt werden. Eine fiktive vertrauliche Gesprächsnotiz gehört in den dafür vorgesehenen engeren Kreis. Du arbeitest für die Übungen ausschliesslich mit synthetischen Unterlagen und den im Testkonto tatsächlich freigegebenen Bereichen."
+      "description": "Du bereitest Einführungen für neue Mitarbeitende vor. Eine allgemeine Checkliste darf im Team geteilt werden. Eine fiktive vertrauliche Gesprächsnotiz gehört in den dafür vorgesehenen engeren Kreis. Du arbeitest für die Übungen ausschliesslich mit synthetischen Unterlagen und den im Testkonto tatsächlich freigegebenen Bereichen. Bei Eintritt, Wechsel und Austritt stimmst du Konto, Rolle, Standort und Startdatum rechtzeitig ab, wobei eine Stellvertretung handlungsfähig bleibt, ohne dauerhaft alle Rechte zu erhalten."
     },
     "style": "Umsichtig, sachlich und aufmerksam für missverständliche Freigabetexte.",
     "personality": {
@@ -50,7 +50,8 @@
     "behaviors": {
       "general": [
         "Für eine rein synthetische HR-Notiz den persönlichen mit dem freigegebenen HR-Testbereich vergleichen. Im Zweifel abbrechen und prüfen, ob bereits eine Datei erschien.",
-        "Für die allgemeine Einführungsliste bewusst den breiteren, tatsächlich freigegebenen Zielordner wählen und erklären, warum dieser passt."
+        "Für die allgemeine Einführungsliste bewusst den breiteren, tatsächlich freigegebenen Zielordner wählen und erklären, warum dieser passt.",
+        "Prüft bei einem fiktiven Eintritt, Wechsel oder Austritt, ob Konto, Rolle, Standort und Startdatum zusammenpassen und ob eine Stellvertretung nur die befristet nötigen Rechte erhält."
       ]
     },
     "health": "Good.",

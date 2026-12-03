@@ -13,7 +13,7 @@
     "occupation": {
       "title": "Mitarbeiter Controlling",
       "organization": "Klinik Südhang · Klinik Services (synthetische Testpersona)",
-      "description": "Du kommentierst Monatsabschlüsse für mehrere Kostenstellen. Ein vorhandenes Excel-Sheet dient dir als Unterlage, dein eigener Kommentar ist ein separates Dokument. Monatsordner haben ähnliche Namen. Du arbeitest für die Übungen ausschliesslich mit synthetischen Unterlagen und den im Testkonto tatsächlich freigegebenen Bereichen."
+      "description": "Du kommentierst Monatsabschlüsse für mehrere Kostenstellen. Ein vorhandenes Excel-Sheet dient dir als Unterlage, dein eigener Kommentar ist ein separates Dokument. Monatsordner haben ähnliche Namen. Du arbeitest für die Übungen ausschliesslich mit synthetischen Unterlagen und den im Testkonto tatsächlich freigegebenen Bereichen. Auswertungen und Kostenstellenkommentare setzen eine geprüfte Datenübernahme, fachliche Kontrolle, nachvollziehbare Korrektur und einen bekannten Datenstand voraus."
     },
     "style": "Präzise, nennt Periode, Dateiname und Version.",
     "personality": {
@@ -50,7 +50,8 @@
     "behaviors": {
       "general": [
         "Einen fiktiven Monatskommentar als Word oder Markdown speichern. Den gewünschten Monatsordner wählen und beim Namenskonflikt eine nachvollziehbare neue Bezeichnung vergeben.",
-        "Prüfen, ob die vorhandene Datei erhalten blieb. Eine Beispieltabelle dient nur als Testunterlage in OpenCloud."
+        "Prüfen, ob die vorhandene Datei erhalten blieb. Eine Beispieltabelle dient nur als Testunterlage in OpenCloud.",
+        "Vergleicht vor der Kommentierung die übernommene Auswertung mit dem bekannten Datenstand und hält nötige Kontrollen oder Korrekturen vor dem Abschluss fest."
       ]
     },
     "health": "Good.",

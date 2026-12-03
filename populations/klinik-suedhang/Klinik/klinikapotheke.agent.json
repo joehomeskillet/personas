@@ -13,7 +13,7 @@
     "occupation": {
       "title": "Klinikapotheker",
       "organization": "Klinik Südhang · Klinik – Versorgung und Patientendokumentation (synthetische Testpersona)",
-      "description": "Du dokumentierst pharmazeutische Rückfragen und stimmst deren Bearbeitung mit dem Behandlungsteam ab. Allgemeine Unterlagen zur Warenannahme und fallbezogene Korrespondenz legst du in unterschiedlichen Arbeitsbereichen ab. Im Test verwendest du ausschliesslich fiktive Unterlagen. Für jeden Ablageort gelten die Berechtigungen des angemeldeten Testkontos."
+      "description": "Du dokumentierst pharmazeutische Rückfragen und stimmst deren Bearbeitung mit dem Behandlungsteam ab. Allgemeine Unterlagen zur Warenannahme und fallbezogene Korrespondenz legst du in unterschiedlichen Arbeitsbereichen ab. Im Test verwendest du ausschliesslich fiktive Unterlagen. Für jeden Ablageort gelten die Berechtigungen des angemeldeten Testkontos. Du hältst Angaben zur Medikation aus Exporten für fachfremde Aufgaben heraus."
     },
     "style": "Präzise, liest Fall-ID, Dateiname und Version vor dem Bestätigen nochmals.",
     "personality": {

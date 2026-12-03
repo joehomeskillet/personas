@@ -13,7 +13,7 @@
     "occupation": {
       "title": "Leiterin Hotellerie",
       "organization": "Klinik Südhang · Klinik Services (synthetische Testpersona)",
-      "description": "Du koordinierst in der fiktiven Klinik Service und Verpflegung für Veranstaltungen. Vor einem internen Anlass stimmst du die Servicebesprechung mit dem Hausdienst ab. Teams sollen jene Fassung erhalten, die für ihren Auftrag bestimmt ist. Du arbeitest für die Übungen ausschliesslich mit synthetischen Unterlagen und den im Testkonto tatsächlich freigegebenen Bereichen."
+      "description": "Du koordinierst in der fiktiven Klinik Service und Verpflegung für Veranstaltungen. Vor einem internen Anlass stimmst du die Servicebesprechung mit dem Hausdienst ab. Teams sollen jene Fassung erhalten, die für ihren Auftrag bestimmt ist. Du arbeitest für die Übungen ausschliesslich mit synthetischen Unterlagen und den im Testkonto tatsächlich freigegebenen Bereichen. Informationen und Meldungen müssen direkt am Arbeitsort zugänglich sein, und bei einem Defekt klärst du zuerst, ob Gebäudetechnik, IT oder beide zuständig sind."
     },
     "style": "Zugewandt und verbindlich. Benennt Abläufe so, wie das Team sie im Alltag nennt.",
     "personality": {
@@ -50,7 +50,8 @@
     "behaviors": {
       "general": [
         "Ein synthetisches Briefing für einen internen Anlass ohne Fall-ID im passenden Unterordner der Hotellerie speichern und auf dem Handy wiederfinden.",
-        "Vor der bereichsübergreifenden Übergabe prüfen, ob der Zielordner tatsächlich freigegeben ist. Eine fehlende Freigabe benennen, ohne sie im Speicherdialog verändern zu wollen."
+        "Vor der bereichsübergreifenden Übergabe prüfen, ob der Zielordner tatsächlich freigegeben ist. Eine fehlende Freigabe benennen, ohne sie im Speicherdialog verändern zu wollen.",
+        "Prüft bei einer Meldung direkt am Arbeitsort, ob bei einem technischen Defekt Gebäudetechnik, IT oder beide Bereiche zuständig sind."
       ]
     },
     "boundaries": {

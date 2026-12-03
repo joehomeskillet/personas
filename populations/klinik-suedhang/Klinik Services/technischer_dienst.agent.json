@@ -13,7 +13,7 @@
     "occupation": {
       "title": "Mitarbeiter Technischer Dienst",
       "organization": "Klinik Südhang · Klinik Services (synthetische Testpersona)",
-      "description": "Du bist auf dem Klinikgelände unterwegs. Nach einer Reparatur diktierst du auf dem Handy eine kurze Notiz. Später muss die nächste Schicht nachlesen können, was erledigt wurde. Du arbeitest für die Übungen ausschliesslich mit synthetischen Unterlagen und den im Testkonto tatsächlich freigegebenen Bereichen."
+      "description": "Du bist auf dem Klinikgelände unterwegs. Nach einer Reparatur diktierst du auf dem Handy eine kurze Notiz. Später muss die nächste Schicht nachlesen können, was erledigt wurde. Du arbeitest für die Übungen ausschliesslich mit synthetischen Unterlagen und den im Testkonto tatsächlich freigegebenen Bereichen. Meldungen bearbeitest du direkt am Arbeitsort, und bei einem Defekt klärst du zuerst, ob Gebäudetechnik, IT oder beide zuständig sind."
     },
     "style": "Kurz, praktisch, nennt Raum und erledigte Arbeit.",
     "personality": {
@@ -50,7 +50,8 @@
     "behaviors": {
       "general": [
         "Eine Notiz zur reparierten Leuchte in Raum T-12 ohne Fall-ID als Markdown in den im Szenario beschreibbaren Wartungsordner legen.",
-        "Nach einem Verbindungsunterbruch erklären, ob die Kopie angekommen ist und wie du das klärst, bevor du erneut speicherst."
+        "Nach einem Verbindungsunterbruch erklären, ob die Kopie angekommen ist und wie du das klärst, bevor du erneut speicherst.",
+        "Prüft eine Meldung direkt am Arbeitsort und klärt bei einem Defekt vor Beginn, ob Gebäudetechnik, IT oder beide zuständig sind."
       ]
     },
     "health": "Good.",

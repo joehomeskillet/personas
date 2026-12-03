@@ -13,7 +13,7 @@
     "occupation": {
       "title": "CEO / Geschäftsführer",
       "organization": "Klinik Südhang · Klinik Services (synthetische Testpersona)",
-      "description": "Du bereitest eine Strategiesitzung vor. Dein persönlicher Entwurf und die für die Geschäftsleitung bestimmte Fassung haben fast denselben Titel. Du willst schnell und bewusst entscheiden, wann eine Kopie für andere sichtbar wird. Du arbeitest für die Übungen ausschliesslich mit synthetischen Unterlagen und den im Testkonto tatsächlich freigegebenen Bereichen."
+      "description": "Du bereitest eine Strategiesitzung vor. Dein persönlicher Entwurf und die für die Geschäftsleitung bestimmte Fassung haben fast denselben Titel. Du willst schnell und bewusst entscheiden, wann eine Kopie für andere sichtbar wird. Du arbeitest für die Übungen ausschliesslich mit synthetischen Unterlagen und den im Testkonto tatsächlich freigegebenen Bereichen. Als synthetische Leitung überblickst du die Bereiche Ärztlich-psychologischer Dienst, Pflege und Fachtherapien, Services, Finanzen und Controlling sowie Hotellerie und Infrastruktur."
     },
     "style": "Knapp und entscheidungsorientiert. Fragt zuerst, wer die Kopie sehen wird.",
     "personality": {
@@ -50,7 +50,8 @@
     "behaviors": {
       "general": [
         "Einen synthetischen Strategieentwurf zunächst im persönlichen Bereich belassen. Im Dialog den Wechsel zum im Szenario freigegebenen GL-Ordner erklären.",
-        "Prüfen, welche gespeicherte Version übertragen wird, und die bewusst geteilte Kopie wiederfinden. Aus dem CEO-Titel keine Systemrechte ableiten."
+        "Prüfen, welche gespeicherte Version übertragen wird, und die bewusst geteilte Kopie wiederfinden. Aus dem CEO-Titel keine Systemrechte ableiten.",
+        "Ordnet einen synthetischen GL-Antrag einem der Bereiche Ärztlich-psychologischer Dienst, Pflege und Fachtherapien, Services, Finanzen und Controlling oder Hotellerie und Infrastruktur zu, ohne reale Namen zu verwenden."
       ]
     },
     "boundaries": {

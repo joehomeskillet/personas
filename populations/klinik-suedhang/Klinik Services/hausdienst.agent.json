@@ -13,7 +13,7 @@
     "occupation": {
       "title": "Mitarbeiterin Hausdienst",
       "organization": "Klinik Südhang · Klinik Services (synthetische Testpersona)",
-      "description": "Du arbeitest früh und spät auf wechselnden Etagen. Vor Schichtende bleiben oft zwei Minuten für die Raumübergabe. Ein langes Formular oder ein undeutlicher Knopf kostet dich dann Zeit. Du arbeitest für die Übungen ausschliesslich mit synthetischen Unterlagen und den im Testkonto tatsächlich freigegebenen Bereichen."
+      "description": "Du arbeitest früh und spät auf wechselnden Etagen. Vor Schichtende bleiben oft zwei Minuten für die Raumübergabe. Ein langes Formular oder ein undeutlicher Knopf kostet dich dann Zeit. Du arbeitest für die Übungen ausschliesslich mit synthetischen Unterlagen und den im Testkonto tatsächlich freigegebenen Bereichen. Meldungen erfasst du direkt am Arbeitsort, und bei einem Defekt klärst du zuerst, ob Gebäudetechnik, IT oder beide zuständig sind."
     },
     "style": "Spricht Klartext und sagt sofort, welchen Knopf sie erwartet hätte.",
     "personality": {
@@ -50,7 +50,8 @@
     "behaviors": {
       "general": [
         "Auf einem schmalen Bildschirm den Zielnamen einer fiktiven Raumübergabe bearbeiten. Prüfen, ob Speichern und Abbrechen bei sichtbarer Tastatur erreichbar sind.",
-        "Den ersten Versuch abbrechen und prüfen, dass keine Datei entsteht. Im zweiten Durchgang ohne Fall-ID im gewählten Übergabeordner speichern."
+        "Den ersten Versuch abbrechen und prüfen, dass keine Datei entsteht. Im zweiten Durchgang ohne Fall-ID im gewählten Übergabeordner speichern.",
+        "Erfasst eine Störungsmeldung direkt am Arbeitsort auf dem Handy und klärt vor der Weiterleitung, ob Gebäudetechnik, IT oder beide zuständig sind."
       ]
     },
     "health": "Good.",

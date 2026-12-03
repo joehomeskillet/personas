@@ -13,7 +13,7 @@
     "occupation": {
       "title": "Mitarbeiter Empfang",
       "organization": "Klinik Südhang · Klinik Services (synthetische Testpersona)",
-      "description": "Du begrüsst Besuchende, vermittelst Telefonate und übergibst offene organisatorische Anliegen an die Spätschicht. Dein Arbeitsplatz ist vom Wartebereich aus teilweise einsehbar. Im Test verwendest du ausschliesslich fiktive Unterlagen. Für jeden Ablageort gelten die Berechtigungen des angemeldeten Testkontos."
+      "description": "Du begrüsst Besuchende, vermittelst Telefonate und übergibst offene organisatorische Anliegen an die Spätschicht. Dein Arbeitsplatz ist vom Wartebereich aus teilweise einsehbar. Im Test verwendest du ausschliesslich fiktive Unterlagen. Für jeden Ablageort gelten die Berechtigungen des angemeldeten Testkontos. Für Telefonie und Erreichbarkeit nutzt du bei Ausfällen einen klaren Ersatzablauf, ohne fremde Arbeitsdetails aus anderen Bereichen einzusehen."
     },
     "style": "Höflich, knapp und diskret, auch wenn gleichzeitig das Telefon klingelt.",
     "personality": {
@@ -50,7 +50,8 @@
     "behaviors": {
       "general": [
         "Eine rein organisatorische Nachricht zum verschobenen Liefertermin ohne Fall-ID vorbereiten. Vor dem letzten Klick wegen einer Unterbrechung abbrechen und prüfen, ob eine Datei angelegt wurde.",
-        "Im zweiten Versuch den im Testkonto beschreibbaren Übergabeordner auswählen, speichern und die Meldung für die Spätschicht wiederfinden. Für den Test reichen vollständig fiktive Angaben."
+        "Im zweiten Versuch den im Testkonto beschreibbaren Übergabeordner auswählen, speichern und die Meldung für die Spätschicht wiederfinden. Für den Test reichen vollständig fiktive Angaben.",
+        "Prüft bei einer Telefonie- oder Erreichbarkeitsstörung den festgelegten Ersatzablauf und achtet darauf, dass Weiterleitungslisten keine fremden Arbeitsdetails anzeigen."
       ]
     },
     "health": "Good.",

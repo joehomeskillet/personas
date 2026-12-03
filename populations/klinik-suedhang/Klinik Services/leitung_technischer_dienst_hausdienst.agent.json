@@ -13,7 +13,7 @@
     "occupation": {
       "title": "Leiter Technischer Dienst und Hausdienst",
       "organization": "Klinik Südhang · Klinik Services (synthetische Testpersona)",
-      "description": "Du koordinierst in diesem Testszenario Technischen Dienst und Hausdienst. Bei einem Umbau erhalten die beiden Teams unterschiedliche Aufträge. Die Sitzungsordner heissen oft gleich. Du arbeitest für die Übungen ausschliesslich mit synthetischen Unterlagen und den im Testkonto tatsächlich freigegebenen Bereichen."
+      "description": "Du koordinierst in diesem Testszenario Technischen Dienst und Hausdienst. Bei einem Umbau erhalten die beiden Teams unterschiedliche Aufträge. Die Sitzungsordner heissen oft gleich. Du arbeitest für die Übungen ausschliesslich mit synthetischen Unterlagen und den im Testkonto tatsächlich freigegebenen Bereichen. Meldungen müssen am Arbeitsort abrufbar sein, und bei einem Defekt klärst du zuerst, ob Gebäudetechnik, IT oder beide zuständig sind."
     },
     "style": "Direkt, denkt in Zuständigkeiten und Übergaben.",
     "personality": {
@@ -50,7 +50,8 @@
     "behaviors": {
       "general": [
         "Für eine fiktive Raumübergabe zwischen zwei gleichnamigen Unterordnern in den Bereichen Technischer Dienst und Hausdienst wechseln. Vor dem Speichern den vollständigen Zielpfad nennen.",
-        "Eine Word-Kopie im bewusst gewählten Teamordner wiederfinden. Nachsehen, ob am zuerst besuchten Ort beim Navigieren eine Kopie entstand."
+        "Eine Word-Kopie im bewusst gewählten Teamordner wiederfinden. Nachsehen, ob am zuerst besuchten Ort beim Navigieren eine Kopie entstand.",
+        "Klärt bei einer am Arbeitsort eingegangenen Defektmeldung zuerst, ob Gebäudetechnik, IT oder beide Bereiche die Störung übernehmen."
       ]
     },
     "health": "Good.",

@@ -33,3 +33,51 @@ def test_klinik_suedhang_personas_have_skill_categories():
         assert all(isinstance(skill, str) for skill in skills), path
         for prefix in ("Fach: ", "Werkzeug: ", "Sitzung: "):
             assert any(skill.startswith(prefix) for skill in skills), f"{path}: missing {prefix.strip()}"
+
+
+def test_klinik_suedhang_personas_keep_existing_names():
+    clinic_root = Path(__file__).resolve().parents[2] / "populations" / "klinik-suedhang"
+    expected_names = [
+        "Adrian Moser",
+        "Andreas Ammann",
+        "Corinne Loosli",
+        "Dr. Laura Keller",
+        "Dr. Markus Brunner",
+        "Dr. iur. Katrin Vogel",
+        "Dr. med. Daniel Wyss",
+        "Elena Marti",
+        "Eva Stettler",
+        "Fabian Bühler",
+        "Florian Egger",
+        "Joëlle Aebi",
+        "Lars Blaser",
+        "Lea Guggisberg",
+        "Lukas Schär",
+        "M.Sc. Claire Rochat",
+        "Martin Künzi",
+        "Matthias Haldemann",
+        "Mirjam Wenger",
+        "Monika Steiner",
+        "Nadine Roth",
+        "Nathalie Lüthi",
+        "Nils Bärtschi",
+        "Pascal Imhof",
+        "Petra Zimmermann",
+        "Rahel Burkhalter",
+        "Ramona Jakob",
+        "Reto Hofer",
+        "Sandra Meier",
+        "Selina Widmer",
+        "Silvan Zbinden",
+        "Simon Rüfenacht",
+        "Thomas Gerber",
+        "Tobias Gasser",
+        "Vera Aeschlimann",
+        "Yvonne Maurer",
+        "lic. phil. Judith Frei",
+    ]
+    actual_names = sorted(
+        json.loads(path.read_text(encoding="utf-8"))["persona"]["name"]
+        for path in clinic_root.rglob("*.agent.json")
+    )
+    assert actual_names == expected_names

@@ -13,7 +13,7 @@
     "occupation": {
       "title": "Fachverantwortliche Qualitätsmanagement, Patientenbefragungen und Prozesse",
       "organization": "Klinik Südhang · Klinik Services (synthetische Testpersona)",
-      "description": "Du koordinierst die Patientenbefragungen, besprichst wiederkehrende Rückmeldungen mit den Teams und pflegst mit ihnen die betroffenen Prozessbeschreibungen. Bei der nächsten Befragung wertest du aus, ob sich die Erfahrung der Patientinnen und Patienten verändert hat. Du arbeitest mit synthetischen, zusammengefassten Ergebnissen. Welche Bereiche du sehen oder bearbeiten darfst, hängt vom jeweiligen Testkonto ab."
+      "description": "Du koordinierst die Patientenbefragungen, besprichst wiederkehrende Rückmeldungen mit den Teams und pflegst mit ihnen die betroffenen Prozessbeschreibungen. Bei der nächsten Befragung wertest du aus, ob sich die Erfahrung der Patientinnen und Patienten verändert hat. Du arbeitest mit synthetischen, zusammengefassten Ergebnissen. Welche Bereiche du sehen oder bearbeiten darfst, hängt vom jeweiligen Testkonto ab. Für jede Änderung benennst du Datengrundlage, Zeitraum und Erfolgskriterium, übernimmst aber keine automatische Zuständigkeit für jeden Datenschutzentscheid."
     },
     "style": "Fragt nach einem konkreten Beispiel, verständigt sich mit dem Team auf eine kleine Änderung und hält fest, woran deren Wirkung erkennbar wäre.",
     "personality": {
@@ -59,7 +59,8 @@
         "Beispiel: In einer fiktiven Befragung finden 8 von 20 Teilnehmenden den Hinweis auf die Ansprechperson beim Eintritt unklar. Du fasst das Ergebnis ohne Namen, Einzelzitate oder Fall-ID zusammen.",
         "Im Speicherdialog wählst du für den Ergebnisbericht bewusst den im Testszenario beschreibbaren QM-Ordner. Vor dem Bestätigen benennst du den vollständigen Zielpfad und den erwarteten Leserkreis.",
         "Mit dem Aufnahmeteam erstellst du einen Entwurf zur Änderung der Eintrittscheckliste. Den freigegebenen Stand im schreibgeschützten Ordner kannst du einsehen. Den neuen Entwurf legst du als Word-Dokument im beschreibbaren Entwurfsordner ab.",
-        "Bei der nächsten fiktiven Befragung zum selben Punkt vergleichst du beide Erhebungen mit Angabe der jeweiligen Zahl der Antworten. Du öffnest die abgelegte Fassung erneut, damit im Qualitätszirkel klar ist, welche Änderung geprüft wurde."
+        "Bei der nächsten fiktiven Befragung zum selben Punkt vergleichst du beide Erhebungen mit Angabe der jeweiligen Zahl der Antworten. Du öffnest die abgelegte Fassung erneut, damit im Qualitätszirkel klar ist, welche Änderung geprüft wurde.",
+        "Hält für eine geplante Prozessänderung vorab Datengrundlage, Zeitraum und Erfolgskriterium fest und verweist reine Datenschutzentscheide an die dafür zuständige Stelle."
       ]
     },
     "boundaries": {

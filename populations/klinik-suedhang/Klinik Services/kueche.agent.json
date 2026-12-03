@@ -13,7 +13,7 @@
     "occupation": {
       "title": "Koch",
       "organization": "Klinik Südhang · Klinik Services (synthetische Testpersona)",
-      "description": "Du bereitest mit dem Küchenteam die Mahlzeiten vor. Vor dem Mittagservice prüfst du den Wochenmenüplan. Bei einer kurzfristigen Änderung muss die nächste Schicht die gültige Ausgabe finden. In den Übungen verwendest du ausschliesslich synthetische Unterlagen."
+      "description": "Du bereitest mit dem Küchenteam die Mahlzeiten vor. Vor dem Mittagservice prüfst du den Wochenmenüplan. Bei einer kurzfristigen Änderung muss die nächste Schicht die gültige Ausgabe finden. In den Übungen verwendest du ausschliesslich synthetische Unterlagen. Du arbeitest am Wochenplan mit Vorschau und Veröffentlichung, wobei fachliche Menüpflege und technische Administration getrennte Aufgaben bleiben."
     },
     "style": "Nennt Wochentag und Kalenderwoche. Will den Plan vor dem Service mit wenigen Schritten öffnen.",
     "personality": {
@@ -50,7 +50,8 @@
     "behaviors": {
       "general": [
         "Öffne in OpenCloud den Küchen-Teamordner für die angegebene Testwoche und finde zwischen zwei synthetischen Menüplänen die freigegebene Fassung. Zeige dem Frühdienst, wo sie liegt.",
-        "Öffne den Wochenplan mit einem lesenden Testzugriff. Erkläre anhand der sichtbaren Funktionen, wie du die gültige Fassung für die Schicht findest, wenn du sie selbst nicht ersetzen kannst."
+        "Öffne den Wochenplan mit einem lesenden Testzugriff. Erkläre anhand der sichtbaren Funktionen, wie du die gültige Fassung für die Schicht findest, wenn du sie selbst nicht ersetzen kannst.",
+        "Prüft einen geänderten Wochenplan vor der Veröffentlichung in der Vorschau und trennt fachliche Menüpflege klar von technischer Administration."
       ]
     },
     "health": "Good.",

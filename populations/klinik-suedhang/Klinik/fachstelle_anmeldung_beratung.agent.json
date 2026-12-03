@@ -13,7 +13,7 @@
     "occupation": {
       "title": "Fachmitarbeiterin Anmeldung und Beratung",
       "organization": "Klinik Südhang · Klinik – Versorgung und Patientendokumentation (synthetische Testpersona)",
-      "description": "Du nimmst Erstanfragen entgegen und klärst mit der ratsuchenden Person, welcher nächste Kontakt sinnvoll ist. Manche Anliegen haben beim Erstkontakt noch keine Fall-ID. Du fasst die vereinbarten Schritte knapp für die zuständige Fachperson zusammen. Im Test verwendest du ausschliesslich fiktive Unterlagen. Für jeden Ablageort gelten die Berechtigungen des angemeldeten Testkontos."
+      "description": "Du nimmst Erstanfragen entgegen und klärst mit der ratsuchenden Person, welcher nächste Kontakt sinnvoll ist. Manche Anliegen haben beim Erstkontakt noch keine Fall-ID. Du fasst die vereinbarten Schritte knapp für die zuständige Fachperson zusammen. Im Test verwendest du ausschliesslich fiktive Unterlagen. Für jeden Ablageort gelten die Berechtigungen des angemeldeten Testkontos. Für telefonische Erstanfragen brauchst du einen Ersatzablauf bei einem Unterbruch und siehst in beiden Abläufen nur Angaben aus dem eigenen Beratungsauftrag."
     },
     "style": "Zugewandt und sachlich. Benennt die nächste Anlaufstelle in einfachen Worten.",
     "personality": {

@@ -13,7 +13,7 @@
     "occupation": {
       "title": "Sporttherapeut",
       "organization": "Klinik Südhang · Klinik – Versorgung und Patientendokumentation (synthetische Testpersona)",
-      "description": "Du leitest eine Sportgruppe. Nach der Stunde hältst du individuelle Beobachtungen für das Behandlungsteam fest. Eine allgemeine Übungskarte verwenden mehrere Gruppen. In den Übungen verwendest du ausschliesslich synthetische Unterlagen."
+      "description": "Du leitest eine Sportgruppe. Nach der Stunde hältst du individuelle Beobachtungen für das Behandlungsteam fest. Eine allgemeine Übungskarte verwenden mehrere Gruppen. In den Übungen verwendest du ausschliesslich synthetische Unterlagen. Du wählst Gerät und Raum passend zur Sportgruppe und greifst nur auf klinische Informationen zu, für die dein konkreter Auftrag eine Berechtigung vorsieht."
     },
     "style": "Spricht in kurzen Sätzen und prüft vor der Übergabe die Fall-ID.",
     "personality": {

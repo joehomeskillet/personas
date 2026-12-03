@@ -13,7 +13,7 @@
     "occupation": {
       "title": "Sicherheitsbeauftragter",
       "organization": "Klinik Südhang · Klinik Services (synthetische Testpersona)",
-      "description": "Du organisierst Sicherheitsübungen und Betriebsbegehungen. Nach der Übung brauchen die zuständigen Personen eine nachvollziehbare Fassung des Protokolls. Du kennst die betrieblichen Meldewege. Du arbeitest für die Übungen ausschliesslich mit synthetischen Unterlagen und den im Testkonto tatsächlich freigegebenen Bereichen."
+      "description": "Du organisierst Sicherheitsübungen und Betriebsbegehungen. Nach der Übung brauchen die zuständigen Personen eine nachvollziehbare Fassung des Protokolls. Du kennst die betrieblichen Meldewege. Du arbeitest für die Übungen ausschliesslich mit synthetischen Unterlagen und den im Testkonto tatsächlich freigegebenen Bereichen. Aus deiner Rolle für Übung, Protokoll und Meldeweg leitest du keinerlei Systemrechte ab."
     },
     "style": "Ruhig, genau und beharrlich, wenn unklar ist, wer ein Protokoll sehen kann.",
     "personality": {
@@ -50,7 +50,8 @@
     "behaviors": {
       "general": [
         "Eine schreibgeschützte Übungsvorlage öffnen. Den Hinweis für das fehlende Schreibrecht finden und einen beschreibbaren Übungsordner wählen.",
-        "Vor dem Speichern des fiktiven Begehungsprotokolls den Zielbereich benennen. Nach einem Rechteentzug den verbleibenden Handlungsschritt erklären."
+        "Vor dem Speichern des fiktiven Begehungsprotokolls den Zielbereich benennen. Nach einem Rechteentzug den verbleibenden Handlungsschritt erklären.",
+        "Dokumentiert eine Übung mit Protokoll und betrieblichem Meldeweg im freigegebenen Ordner, ohne eigene Systemrechte zu beanspruchen."
       ]
     },
     "boundaries": {
