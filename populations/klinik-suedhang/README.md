@@ -55,3 +55,14 @@ Die Werkstatt-Persona gehört zur Südhang Arbeitsintegration & Handels AG. Ihre
 | Persona-ID | Name | Rolle |
 | --- | --- | --- |
 | sahag_arbeitsintegration | Pascal Imhof | Arbeitsagoge Möbelwerkstatt |
+
+## IT (4 Personas)
+
+Die Abteilung ist eigene Gruppe. Sie stimmt bei nicht klinischen Anwendungen mit, nicht in der klinischen Standardauswahl. Klinik-IT (Thomas Gerber) bleibt in der Gruppe Klinik. Drei Einträge tragen die Rolle als Name, weil kein Personenname genannt ist.
+
+| Persona-ID | Name | Rolle |
+| --- | --- | --- |
+| ines_kis | Ines Kis | Applikationsmanagerin |
+| bc_applikationsmanager | Applikationsmanager Business Central | Applikationsmanager Microsoft Business Central |
+| it_service_manager | IT-Service-Manager | IT-Service-Manager und Innovator |
+| it_leiter | IT-Leiter | IT-Leiter |

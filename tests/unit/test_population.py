@@ -12,6 +12,8 @@ def test_population_root_finds_the_clinic_specs(monkeypatch):
     assert root.name == "populations"
     found = list(root.rglob("*.agent.json"))
     assert len(found) >= 33
+    names = {path.name.removesuffix(".agent.json") for path in found}
+    assert {"ines_kis", "bc_applikationsmanager", "it_service_manager", "it_leiter"} <= names
 
 
 def test_population_root_prefers_the_env_dir(monkeypatch, tmp_path: Path):
