@@ -1534,6 +1534,19 @@ class TinyPerson(JsonSerializableRegistry):
                 logger.warning(
                     f"[{self.name}] Memory consolidation is disabled. Not consolidating current episode memories into semantic memory."
                 )
+                # Semantic store needs embeddings, so this reflection stays episodic.
+                from tinytroupe.agent.memory import ReflectionConsolidator
+
+                episode = self.episodic_memory.get_current_episode(
+                    item_types=["action", "stimulus"],
+                )
+                state = self._mental_state if isinstance(self._mental_state, dict) else {}
+                reflected = ReflectionConsolidator().process(
+                    episode, timestamp=state.get("datetime")
+                )
+                if isinstance(reflected, list):
+                    for item in reflected:
+                        self.episodic_memory.store(item)
 
             # commit the current episode to episodic memory
             self.episodic_memory.commit_episode()
@@ -1541,8 +1554,6 @@ class TinyPerson(JsonSerializableRegistry):
             logger.debug(
                 f"[{self.name}] Current episode event count reset to 0 after consolidation."
             )
-
-            # TODO reflections, optimizations, etc.
 
     def _extract_and_store_image_descriptions_from_episode(self, episode: list) -> None:
         """

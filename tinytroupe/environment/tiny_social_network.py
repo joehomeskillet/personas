@@ -91,15 +91,56 @@ class TinySocialNetwork(TinyWorld):
             target (str): The target of the message.
         """
             
-        # check if the target is in the same relation as the source
-        if self.is_in_relation_with(source_agent, self.get_agent_by_name(target)):
+        # A relation is required. The parent call also applies the contact allowlist.
+        target_agent = self.get_agent_by_name(target)
+        if self.is_in_relation_with(source_agent, target_agent):
             super()._handle_reach_out(source_agent, content, target)
-            
-        # if we get here, the target is not in the same relation as the source
-        source_agent.socialize(f"{target} is not in the same relation as you, so you cannot reach out to them.", source=self)
+            return
 
+        source_agent.socialize(
+            f"{target} is not in the same relation as you, so you cannot reach out to them.",
+            source=self,
+        )
 
-    # TODO implement _handle_talk using broadcast_if_no_target too
+    @transactional()
+    def _handle_talk(self, source_agent: TinyPerson, content: str, target: str):
+        """Deliver TALK only inside a relation. A leak is refused before that gate."""
+        from tinytroupe.agent.recall import disclosure_violations
+
+        violations = disclosure_violations(getattr(source_agent, "_persona", None), content or "")
+        if violations:
+            source_agent.socialize(
+                "You cannot say that here. It would disclose: " + "; ".join(violations) + ".",
+                source=self,
+            )
+            return
+
+        named = isinstance(target, str) and bool(target.strip())
+        if named:
+            target_agent = self.get_agent_by_name(target)
+            if target_agent is None or not self.is_in_relation_with(source_agent, target_agent):
+                source_agent.socialize(
+                    f"{target} is not in the same relation as you, so you cannot talk to them.",
+                    source=self,
+                )
+                return
+            super()._handle_talk(source_agent, content, target)
+            return
+
+        # No named target reaches only people who share a relation, not the whole network.
+        if not self.broadcast_if_no_target:
+            return
+        delivered = False
+        for agent in self.agents:
+            if agent is source_agent or not self.is_in_relation_with(source_agent, agent):
+                continue
+            agent.listen(content, source=source_agent)
+            delivered = True
+        if not delivered:
+            source_agent.socialize(
+                "Nobody in a relation with you can hear that.",
+                source=self,
+            )
 
     #######################################################################
     # Utilities and conveniences

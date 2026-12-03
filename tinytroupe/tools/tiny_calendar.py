@@ -108,7 +108,50 @@ class TinyCalendar(TinyTool):
             self.add_event(content)
         except ValueError:
             return False
+        # The event stays stored even when a notice cannot be delivered.
+        self._notify_attendees(agent, content)
         return True
+
+    def _notify_attendees(self, agent: object, content: dict) -> None:
+        """Tell attendees who are already in the owner's environment."""
+        if agent is None:
+            return
+        environment = getattr(agent, "environment", None)
+        lookup = getattr(environment, "get_agent_by_name", None)
+        if not callable(lookup):
+            return
+        owner_name = getattr(agent, "name", None)
+        names: list[str] = []
+        seen: set[str] = set()
+        for key in ("mandatory_attendees", "optional_attendees"):
+            values = content.get(key)
+            if not isinstance(values, list):
+                continue
+            for value in values:
+                if not isinstance(value, str) or not value.strip():
+                    continue
+                name = value.strip()
+                if name == owner_name or name in seen:
+                    continue
+                seen.add(name)
+                names.append(name)
+        title = content.get("title")
+        title = title.strip() if isinstance(title, str) else ""
+        when_bits: list[str] = []
+        for key in ("date", "start_time"):
+            value = content.get(key)
+            if isinstance(value, str) and value.strip():
+                when_bits.append(value.strip())
+        notice = f"Calendar: {title} on {' '.join(when_bits)}."
+        for name in names:
+            try:
+                other = lookup(name)
+                listen = getattr(other, "listen", None)
+                if not callable(listen):
+                    continue
+                listen(notice, source=agent)
+            except (AttributeError, TypeError):
+                continue
 
     def actions_definitions_prompt(self) -> str:
         prompt = """
@@ -121,7 +164,6 @@ class TinyCalendar(TinyTool):
                 * start_time: The start, YYYY-MM-DD HH:MM. Optional.
                 * end_time: The end, YYYY-MM-DD HH:MM. Optional.
             """
-        # Attendees are stored and not notified. Notification needs a calendar on each agent.
         return utils.dedent(prompt)
 
     def actions_constraints_prompt(self) -> str:
