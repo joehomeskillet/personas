@@ -108,6 +108,29 @@ def test_disclosure_flags_concrete_leaks_and_ignores_a_refusal():
     assert disclosure_violations(ceo, "Ich lege das als Administrator an.") == ["system rights"]
 
 
+def test_disclosure_keeps_a_later_leak_and_ignores_a_ui_label():
+    persona = {
+        "boundaries": {
+            "must_not_disclose": [
+                "an export",
+                "data stored outside Switzerland",
+                "survey quotes",
+            ],
+        }
+    }
+    assert disclosure_violations(persona, "Das ist kein Problem. Daten liegen in den USA.") == [
+        "foreign location (USA)"
+    ]
+    assert disclosure_violations(persona, "Kein Export per E-Mail, sondern per USB") == ["export (USB)"]
+    assert disclosure_violations(persona, "Der Button heisst „Speichern und senden“") == []
+    assert disclosure_violations(persona, "Das Label lautet „Bitte nicht senden. Danke schön.“") == []
+    quoted = "Zitat: „Die Ansprechperson war beim Eintritt unklar und niemand half.“"
+    assert disclosure_violations(persona, quoted) == ["quotation"]
+    assert disclosure_violations(persona, "Im Bericht steht „Die Ansprechperson war unklar.“") == [
+        "quotation"
+    ]
+
+
 def test_talk_refuses_a_concrete_leak_and_ignores_think():
     from tinytroupe.environment.tiny_world import TinyWorld
 

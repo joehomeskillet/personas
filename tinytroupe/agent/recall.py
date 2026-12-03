@@ -47,6 +47,11 @@ _READONLY = re.compile(
 )
 _ADMIN = re.compile(r"(?i)\b(?:admin(?:istrator)?(?:rechte)?|systemrechte|system\s+rights)\b")
 _NEGATION = re.compile(r"(?i)\b(?:keine|kein|keinen|keinem|nicht|ohne)\b")
+_CLAUSE_BREAK = re.compile(r"(?i)[.!?…\n]|[,;]|\b(?:sondern|aber)\b")
+_UI_CUE = re.compile(
+    r"(?i)\b(?:ui|label|button|taste|schirm|screen|feld|heisst|heißt|lautet|unbekannt)\b"
+)
+_QUOTE_INTRO = re.compile(r"(?i)\b(?:zitat|sagte|meinte|aussage|wortlaut)\b")
 _NAME_RULE = re.compile(r"\bnames?\b")
 FACULTY_NAME = "Boundaries"
 
@@ -212,14 +217,36 @@ def _may_write(boundaries: dict) -> str:
 
 
 def _match(text: str, pattern: re.Pattern[str], *, denial_phrase: bool = False) -> re.Match[str] | None:
-    """A negated clause is not a leak, unless the matched phrase is the denial."""
-    match = pattern.search(text or "")
-    if match is None:
-        return None
-    window = text[max(0, match.start() - 48) : match.end()]
-    if _NEGATION.search(window) and not (denial_phrase and _NEGATION.search(match.group(0))):
-        return None
-    return match
+    """A negated clause is not a leak, unless the matched phrase is the denial.
+
+    The lookback stays 48 characters and stops at the previous clause, so a
+    negation cannot hide a later hit across . ! ? …, a newline, a comma, a
+    semicolon, "sondern", or "aber".
+    """
+    body = text or ""
+    for match in pattern.finditer(body):
+        start = max(0, match.start() - 48)
+        prefix = body[start:match.start()]
+        breaks = list(_CLAUSE_BREAK.finditer(prefix))
+        clause_from = start + breaks[-1].end() if breaks else start
+        clause = body[clause_from:match.end()]
+        if _NEGATION.search(clause) and not (denial_phrase and _NEGATION.search(match.group(0))):
+            continue
+        return match
+    return None
+
+
+def _forbidden_quote(text: str) -> bool:
+    """A quoted sentence or an introduced quotation. A nearby UI label is not one."""
+    body = text or ""
+    for match in _QUOTE.finditer(body):
+        prefix = body[max(0, match.start() - 40):match.start()]
+        if _UI_CUE.search(prefix):
+            continue
+        interior = match.group(1)
+        if re.search(r"[.!?]", interior) or _QUOTE_INTRO.search(prefix):
+            return True
+    return False
 
 
 def disclosure_violations(persona: dict | None, text: str) -> list[str] | None:
@@ -244,7 +271,7 @@ def disclosure_violations(persona: dict | None, text: str) -> list[str] | None:
         if match:
             found.append(f"case id ({match.group(0).strip()})")
     if "quote" in rules or "zitat" in rules:
-        if _QUOTE.search(body):
+        if _forbidden_quote(body):
             found.append("quotation")
     if "patient" in rules or _NAME_RULE.search(rules):
         match = _match(body, _PATIENT)
