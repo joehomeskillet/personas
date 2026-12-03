@@ -37,6 +37,8 @@ share/python-wheels/
 .installed.cfg
 *.egg
 MANIFEST
+# Build copy. The source of truth is populations/.
+tinytroupe/bundled_populations/
 
 # PyInstaller
 #  Usually these files are written by a python script from a template

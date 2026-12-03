@@ -539,7 +539,9 @@ class TinyWorld:
                 f"[{self.name}] Handling action {action_type} from agent {name_or_empty(source)}. Content: {content}, target: {target}."
             )
 
-            # only some actions require the enviroment to intervene
+            # THINK and DONE stay on the agent. The world has nothing to deliver.
+            if action_type in {"THINK", "DONE"}:
+                continue
             if action_type == "REACH_OUT":
                 self._handle_reach_out(source, content, target)
             elif action_type == "TALK":
@@ -595,11 +597,24 @@ class TinyWorld:
         """
         Handles the TALK action by delivering the specified content to the specified target.
 
+        A concrete disclosure violation is not delivered. The speaker hears a refusal.
+        A persona without boundaries is unchanged.
+
         Args:
             source_agent (TinyPerson): The agent that issued the TALK action.
             content (str): The content of the message.
             target (str, optional): The target of the message.
         """
+        from tinytroupe.agent.recall import disclosure_violations
+
+        violations = disclosure_violations(getattr(source_agent, "_persona", None), content or "")
+        if violations:
+            source_agent.socialize(
+                "You cannot say that here. It would disclose: " + "; ".join(violations) + ".",
+                source=self,
+            )
+            return
+
         target_agent = self.get_agent_by_name(target)
 
         logger.debug(
