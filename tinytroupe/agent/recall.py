@@ -19,7 +19,8 @@ _BOUNDARY_LABELS = (
     ("may_reach", "May reach only"),
 )
 _CASE_ID = re.compile(
-    r"(?i)\b(?:fall[-\s]?id|fallnummer|case[-\s]?id)\b\s*[:#]?\s*([A-Za-z0-9][A-Za-z0-9-]{2,})"
+    r"(?i)\b(?:fall[-\s]?id|fallnummer|case[-\s]?id)\b\s*[:#]?\s*"
+    r"((?=[A-Za-z0-9-]*\d)[A-Za-z0-9][A-Za-z0-9-]{2,})"
 )
 _QUOTE = re.compile(r"[\"“„«]([^\"“”»]{12,})[\"“”»]")
 _PATIENT = re.compile(
@@ -255,6 +256,7 @@ def disclosure_violations(persona: dict | None, text: str) -> list[str] | None:
     Each pattern runs only when the spec text contains its keyword. Saying
     "keine", "nicht", or "ohne" about the rule is not a leak. "keine Löschfrist"
     and "ohne Protokoll" are leaks, because those phrases are the violation.
+    A case id is the label plus a token that contains a digit.
     """
     if not isinstance(persona, dict):
         return None
@@ -267,7 +269,7 @@ def disclosure_violations(persona: dict | None, text: str) -> list[str] | None:
     found: list[str] = []
 
     if "case id" in rules or "fall-id" in rules or "fall id" in rules:
-        match = _CASE_ID.search(body)
+        match = _match(body, _CASE_ID)
         if match:
             found.append(f"case id ({match.group(0).strip()})")
     if "quote" in rules or "zitat" in rules:

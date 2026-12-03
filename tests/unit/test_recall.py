@@ -108,6 +108,17 @@ def test_disclosure_flags_concrete_leaks_and_ignores_a_refusal():
     assert disclosure_violations(ceo, "Ich lege das als Administrator an.") == ["system rights"]
 
 
+def test_case_id_needs_a_digit_and_ignores_a_refusal():
+    persona = {"boundaries": {"must_not_disclose": ["a case id"]}}
+    assert disclosure_violations(persona, "Die Fall-ID darf nicht im Briefing stehen.") == []
+    assert disclosure_violations(persona, "Du fasst das Ergebnis ohne Namen oder Fall-ID zusammen.") == []
+    assert disclosure_violations(persona, "Wir nennen keine Fall-ID AB-12.") == []
+    assert disclosure_violations(persona, "Die Fall-ID AB-12 steht im Briefing.") == [
+        "case id (Fall-ID AB-12)"
+    ]
+    assert disclosure_violations(persona, "Ein Briefing ohne Fall-ID im Ordner.") == []
+
+
 def test_disclosure_keeps_a_later_leak_and_ignores_a_ui_label():
     persona = {
         "boundaries": {
