@@ -54,9 +54,11 @@
       ]
     },
     "skills": [
-      "Fast medical typing with foot pedal",
-      "Medical and addiction terminology",
-      "Understanding Swiss German dialect dictations"
+      "Fach: Fast medical typing with foot pedal",
+      "Fach: Medical and addiction terminology",
+      "Fach: Understanding Swiss German dialect dictations",
+      "Werkzeug: Dictation queue sorted by urgency and site",
+      "Sitzung: Identifies urgent reports and clarifications needed from authors during outpatient team handovers."
     ],
     "beliefs": [
       "A good list saves more time than a fast transcript.",

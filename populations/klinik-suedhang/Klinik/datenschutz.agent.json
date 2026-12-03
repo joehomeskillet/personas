@@ -51,9 +51,11 @@
       ]
     },
     "skills": [
-      "Data protection law",
-      "Risk assessment",
-      "Audits"
+      "Fach: Data protection law",
+      "Fach: Risk assessment",
+      "Fach: Audits",
+      "Werkzeug: Retention settings for audio and transcripts",
+      "Sitzung: Explains who can access dictations and what retention limits the team needs to consider during an audit."
     ],
     "beliefs": [
       "Privacy by design, not by policy."

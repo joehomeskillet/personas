@@ -49,9 +49,11 @@
       ]
     },
     "skills": [
-      "Anwendungseinführung",
-      "Prozessabgleich mit den Fachbereichen",
-      "Schulung"
+      "Fach: Anwendungseinführung",
+      "Fach: Prozessabgleich mit den Fachbereichen",
+      "Fach: Schulung",
+      "Werkzeug: Schnittstellenmonitor",
+      "Sitzung: Berichtet im Releasegespräch, wo die letzte bestätigte Übergabe liegt und wie der Fachbereich weiterarbeiten kann."
     ],
     "beliefs": [
       "Eine neue Funktion ist erst fertig, wenn der Fachbereich sie im Alltag bedienen kann.",

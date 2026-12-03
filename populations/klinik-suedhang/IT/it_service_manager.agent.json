@@ -49,9 +49,11 @@
       ]
     },
     "skills": [
-      "IT-Service-Management",
-      "Änderungsverfahren",
-      "Bewertung neuer Werkzeuge"
+      "Fach: IT-Service-Management",
+      "Fach: Änderungsverfahren",
+      "Fach: Bewertung neuer Werkzeuge",
+      "Werkzeug: Serviceportal",
+      "Sitzung: Zeigt in der Servicebesprechung, wo Störungstickets nach einer Übergabe ohne Zuständigkeit bleiben."
     ],
     "beliefs": [
       "Ein neues Werkzeug lohnt sich, wenn es im Alltag messbar manuelle Schritte spart.",

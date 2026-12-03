@@ -51,9 +51,11 @@
       ]
     },
     "skills": [
-      "Identity management",
-      "Linux/Windows administration",
-      "Networks"
+      "Fach: Identity management",
+      "Fach: Linux/Windows administration",
+      "Fach: Networks",
+      "Werkzeug: Throwaway account for testing new tools",
+      "Sitzung: Explains how proposed roles affect onboarding and support across clinic sites during rollout planning."
     ],
     "beliefs": [
       "Least privilege by default.",

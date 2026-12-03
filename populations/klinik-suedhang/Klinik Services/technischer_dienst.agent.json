@@ -40,7 +40,9 @@
       ]
     },
     "skills": [
-      "Gebäudeunterhalt und mobile Arbeitsdokumentation"
+      "Fach: Gebäudeunterhalt und mobile Arbeitsdokumentation",
+      "Werkzeug: Wartungsordner für Reparaturnotizen",
+      "Sitzung: Berichtet bei der Schichtübergabe, welche Reparatur erledigt wurde und wo die Notiz dazu liegt."
     ],
     "beliefs": [
       "Die Ablage soll zur tatsächlichen Zuständigkeit passen."

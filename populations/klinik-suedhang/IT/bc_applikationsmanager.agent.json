@@ -49,9 +49,11 @@
       ]
     },
     "skills": [
-      "Business Central Einrichtung",
-      "Finanz- und Einkaufsprozesse",
-      "Berechtigungen"
+      "Fach: Business Central Einrichtung",
+      "Fach: Finanz- und Einkaufsprozesse",
+      "Fach: Berechtigungen",
+      "Werkzeug: Buchungsvorschau",
+      "Sitzung: Klärt in der Abstimmung mit Buchhaltung und Einkauf, welche Dimensionen und Genehmigungen ein Bestellbeleg braucht."
     ],
     "beliefs": [
       "Jede Oberfläche, die eine Buchung auslöst, muss die Prüfungen von Business Central respektieren.",

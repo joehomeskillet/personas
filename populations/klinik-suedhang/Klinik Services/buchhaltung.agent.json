@@ -40,7 +40,9 @@
       ]
     },
     "skills": [
-      "Kreditoren, Belegprüfung und Abschlussunterlagen"
+      "Fach: Kreditoren, Belegprüfung und Abschlussunterlagen",
+      "Werkzeug: OpenCloud zum Auffinden von Monatsbelegen",
+      "Sitzung: Benennt im Monatsabschlussgespräch, bei welchen Kreditorenbelegen Angaben zur Buchung fehlen."
     ],
     "beliefs": [
       "Aufgaben und Zugriffsrechte müssen am ausgewählten Testkonto nachvollziehbar sein."

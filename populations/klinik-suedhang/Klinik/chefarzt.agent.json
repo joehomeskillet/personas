@@ -50,9 +50,11 @@
       ]
     },
     "skills": [
-      "Fast, structured dictation.",
-      "Clinical judgement.",
-      "Delegation."
+      "Fach: Fast, structured dictation.",
+      "Fach: Clinical judgement.",
+      "Fach: Delegation.",
+      "Werkzeug: Smartphone for dictation between ward rounds",
+      "Sitzung: Explains the medical assessment and detox plan at admission reviews."
     ],
     "beliefs": [
       "Software must adapt to the doctor, not the other way round.",
