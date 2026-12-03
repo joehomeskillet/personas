@@ -431,11 +431,11 @@ class EpisodicMemory(TinyMemory):
         )
         return copy.copy(memories)
 
-    def retrieve_relevant(self, relevance_target: str, top_k: int) -> list:
-        """
-        Retrieves top-k values from memory that are most relevant to a given target.
-        """
-        raise NotImplementedError("Subclasses must implement this method.")
+    def retrieve_relevant(self, relevance_target: str, top_k: int = 20) -> list:
+        """Rank episodic memories by lexical overlap and recency. No embeddings."""
+        from tinytroupe.agent.recall import rank_memories
+
+        return rank_memories(self._memory_with_current_buffer(), relevance_target, top_k)
 
     def retrieve_first(
         self, n: int, include_omission_info: bool = True, item_type: str = None
@@ -619,6 +619,36 @@ class SemanticMemory(TinyMemory):
         return self.semantic_grounding_connector.retrieve_relevant(
             relevance_target, top_k
         )
+
+    def _absorb_documents(self, documents: list) -> None:
+        for document in documents:
+            self.semantic_grounding_connector.add_document(document)
+
+    def add_documents_path(self, documents_path: str) -> None:
+        """Index a folder into semantic memory. Used by TinyPerson.read_documents_from_folder."""
+        from tinytroupe.agent.grounding import LocalFilesGroundingConnector
+
+        connector = LocalFilesGroundingConnector(folders_paths=[documents_path])
+        self._absorb_documents(list(connector.documents))
+
+    def add_document_path(self, file_path: str) -> None:
+        """Index one file into semantic memory. Used by TinyPerson.read_document_from_file."""
+        from tinytroupe.agent.grounding import LocalFilesGroundingConnector
+
+        connector = LocalFilesGroundingConnector()
+        connector.add_file_path(file_path)
+        self._absorb_documents(list(connector.documents))
+
+    def add_web_urls(self, web_urls: list) -> None:
+        """Index pages into semantic memory. Used by TinyPerson.read_documents_from_web."""
+        from tinytroupe.agent.grounding import WebPagesGroundingConnector
+
+        connector = WebPagesGroundingConnector(web_urls=list(web_urls or []))
+        self._absorb_documents(list(connector.documents))
+
+    def add_web_url(self, web_url: str) -> None:
+        """Index one page into semantic memory. Used by TinyPerson.read_document_from_web."""
+        self.add_web_urls([web_url])
 
     def retrieve_all(self, item_type: str = None) -> list:
         """
@@ -991,17 +1021,6 @@ class ReflectionConsolidator(MemoryProcessor):
           - No episodic memory is generated, all memories are consolidated as more abstract semantic memories.
           - In general, the reflection process aims to reduce the number of memories while preserving the most relevant information and removing redundant or less relevant information.
         """
-        pass  # TODO
+        from tinytroupe.agent.recall import reflect
 
-    def _reflect(self, memories: list, timestamp: str) -> list:
-        """
-        Given a list of input episodic memories, this method reflects on them and produces a more abstract representation, such as a summary or an abstract fact.
-        The reflection process follows these rules:
-          - Objective facts or knowledge that are present in the set of memories are grouped together, abstracted (if necessary) and summarized. The aim is to
-            produce a semantic memory.
-          - Impressions, feelings, or other subjective experiences are summarized into a more abstract representation, such as a summary or an abstract subjective fact.
-          - Timestamps in the consolidated memories refer to the moment of the reflection, not to the source events that produced the original episodic memories.
-          - No episodic memory is generated, all memories are consolidated as more abstract semantic memories.
-          - In general, the reflection process aims to reduce the number of memories while preserving the most relevant information and removing redundant or less relevant information.
-        """
-        pass  # TODO
+        return reflect(memories, timestamp)

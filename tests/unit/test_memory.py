@@ -361,12 +361,17 @@ class TestEpisodicMemory:
         assert result[3]["content"] == "test8"
         assert result[4]["content"] == "test9"
 
-    def test_retrieve_relevant_not_implemented(self, setup):
-        """Test that retrieve_relevant raises NotImplementedError"""
+    def test_retrieve_relevant_ranks_overlap(self, setup):
+        """Episodic recall keeps the overlapping memory and drops an unrelated one."""
         memory = EpisodicMemory()
+        memory.store({"content": "the handover note is on the ward desk", "type": "stimulus"})
+        memory.store({"content": "unrelated cafeteria menu", "type": "stimulus"})
 
-        with pytest.raises(NotImplementedError):
-            memory.retrieve_relevant("test query", top_k=5)
+        found = memory.retrieve_relevant("handover note", top_k=5)
+
+        assert found
+        assert "handover" in found[0]["content"]
+        assert all("cafeteria" not in item["content"] for item in found)
 
 
 class TestSemanticMemory:

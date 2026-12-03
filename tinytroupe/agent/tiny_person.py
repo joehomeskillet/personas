@@ -192,6 +192,9 @@ class TinyPerson(JsonSerializableRegistry):
                 quality_threshold=config_manager.get(
                     "action_generator_quality_threshold"
                 ),
+                enable_reasoning_step=bool(
+                    config_manager.get("action_generator_enable_reasoning_step")
+                ),
             )
 
         if not hasattr(self, "episodic_memory"):
@@ -211,6 +214,9 @@ class TinyPerson(JsonSerializableRegistry):
         if not hasattr(self, "_mental_faculties"):
             # This default value MUST NOT be in the method signature, otherwise it will be shared across all instances.
             self._mental_faculties = []
+        from tinytroupe.agent.recall import attach_boundary_faculty
+
+        attach_boundary_faculty(self)
 
         # basic action repetition prevention
         if not hasattr(self, "enable_basic_action_repetition_prevention"):
@@ -505,6 +511,9 @@ class TinyPerson(JsonSerializableRegistry):
         """
 
         self._persona = utils.merge_dicts(self._persona, additional_definitions)
+        from tinytroupe.agent.recall import attach_boundary_faculty
+
+        attach_boundary_faculty(self)
 
         # must reset prompt after adding to configuration
         self.reset_prompt()
@@ -542,6 +551,11 @@ class TinyPerson(JsonSerializableRegistry):
             raise ValueError(
                 f"The key '{key}' already exists in the persona configuration and overwrite_scalars is set to False."
             )
+
+        if key == "boundaries":
+            from tinytroupe.agent.recall import attach_boundary_faculty
+
+            attach_boundary_faculty(self)
 
         # must reset prompt after adding to configuration
         self.reset_prompt()
@@ -1572,7 +1586,15 @@ class TinyPerson(JsonSerializableRegistry):
                 })
 
     def optimize_memory(self):
-        pass  # TODO
+        """Reflect on the episode and store the result in semantic memory."""
+        from tinytroupe.agent.memory import ReflectionConsolidator
+
+        reflected = ReflectionConsolidator().process(
+            self.episodic_memory.retrieve_all(), timestamp=self.iso_datetime()
+        )
+        for item in reflected:
+            self.semantic_memory.store(item)
+        return reflected
 
     def clear_episodic_memory(self, max_prefix_to_clear=None, max_suffix_to_clear=None):
         """
@@ -1609,9 +1631,9 @@ class TinyPerson(JsonSerializableRegistry):
         return episodes
 
     def retrieve_relevant_memories(self, relevance_target: str, top_k=20) -> list:
-        relevant = self.semantic_memory.retrieve_relevant(relevance_target, top_k=top_k)
-
-        return relevant
+        semantic = self.semantic_memory.retrieve_relevant(relevance_target, top_k=top_k)
+        episodic = self.episodic_memory.retrieve_relevant(relevance_target, top_k=top_k)
+        return list(semantic or []) + list(episodic or [])
 
     def retrieve_relevant_memories_for_current_context(self, top_k=7) -> list:
         """

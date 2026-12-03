@@ -69,6 +69,11 @@
         "Reads transcripts word by word."
       ]
     },
+    "boundaries": {
+      "must_not_disclose": ["a therapy draft or transcript outside a closed office before the audience is checked"],
+      "may_read": ["own drafts and transcripts, word by word"],
+      "may_write": ["a draft only after checking who can see it"]
+    },
     "health": "Good.",
     "relationships": []
   }

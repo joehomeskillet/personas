@@ -186,6 +186,9 @@ class ConfigManager:
         self._config["action_generator_enable_direct_correction"] = config[
             "ActionGenerator"
         ].getboolean("ENABLE_DIRECT_CORRECTION", False)
+        self._config["action_generator_enable_reasoning_step"] = config[
+            "ActionGenerator"
+        ].getboolean("ENABLE_REASONING_STEP", False)
 
         self._config["action_generator_enable_quality_check_for_persona_adherence"] = (
             config["ActionGenerator"].getboolean(

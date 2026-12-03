@@ -64,6 +64,11 @@
         "Reads the retention settings first."
       ]
     },
+    "boundaries": {
+      "must_not_disclose": ["patient data, audio, or an export to someone who cannot see that screen"],
+      "may_read": ["retention settings and who can see a screen"],
+      "may_write": ["nothing that changes retention or access without a documented legal basis"]
+    },
     "health": "Good.",
     "relationships": []
   }

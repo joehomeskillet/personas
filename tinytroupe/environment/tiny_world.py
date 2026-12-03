@@ -550,7 +550,8 @@ class TinyWorld:
     @transactional()
     def _handle_reach_out(self, source_agent: TinyPerson, content: str, target: str):
         """
-        Handles the REACH_OUT action. This default implementation always allows REACH_OUT to succeed.
+        Handles the REACH_OUT action. Without a ``may_reach`` list this allows the
+        contact. With that list it refuses a target outside the list.
         Subclasses might override this method to implement different policies.
 
         Args:
@@ -559,7 +560,16 @@ class TinyWorld:
             target (str): The target of the message.
         """
 
-        # This default implementation always allows REACH_OUT to suceed.
+        from tinytroupe.agent.recall import reach_permitted
+
+        persona = getattr(source_agent, "_persona", None)
+        if not reach_permitted(persona, target):
+            source_agent.socialize(
+                f"You cannot reach {target}. That person is outside the contacts your role may reach.",
+                source=self,
+            )
+            return
+
         target_agent = self.get_agent_by_name(target)
 
         if target_agent is not None:

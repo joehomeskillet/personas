@@ -60,6 +60,11 @@
         "Bei der nächsten fiktiven Befragung zum selben Punkt vergleichst du beide Erhebungen mit Angabe der jeweiligen Zahl der Antworten. Du öffnest die abgelegte Fassung erneut, damit im Qualitätszirkel klar ist, welche Änderung geprüft wurde."
       ]
     },
+    "boundaries": {
+      "must_not_disclose": ["survey names, quotes, or a case id"],
+      "may_read": ["the released checklist in the read-only folder"],
+      "may_write": ["the writable QM folder and a Word draft in the writable draft folder"]
+    },
     "health": "Good.",
     "relationships": []
   }

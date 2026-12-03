@@ -51,6 +51,11 @@
         "Vor dem Speichern des fiktiven Begehungsprotokolls den Zielbereich benennen. Nach einem Rechteentzug den verbleibenden Handlungsschritt erklären."
       ]
     },
+    "boundaries": {
+      "must_not_disclose": ["an exercise protocol before the target area is named"],
+      "may_read": ["the read-only exercise template"],
+      "may_write": ["a writable exercise folder, after the target area is named"]
+    },
     "health": "Good.",
     "relationships": []
   }

@@ -51,6 +51,11 @@
         "Vor der bereichsübergreifenden Übergabe prüfen, ob der Zielordner tatsächlich freigegeben ist. Eine fehlende Freigabe benennen, ohne sie im Speicherdialog verändern zu wollen."
       ]
     },
+    "boundaries": {
+      "must_not_disclose": ["a case id in a hospitality briefing"],
+      "may_read": ["hospitality folders and the briefing saved on the phone"],
+      "may_write": ["the hospitality subfolder for an internal event, not a missing share from the save dialog"]
+    },
     "health": "Good.",
     "relationships": []
   }
