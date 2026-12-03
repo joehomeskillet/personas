@@ -62,6 +62,16 @@ def test_talk_stays_inside_a_relation_and_refuses_a_leak():
     assert any("disclose" in note for note in speaker.notes)
 
 
+def test_named_talk_works_when_the_relation_registers_the_agents():
+    nadine = Ear("Nadine")
+    reto = Ear("Reto")
+    network = TinySocialNetwork("policy-talk-implicit")
+    network.add_relation(nadine, reto, "handover")
+
+    network._handle_talk(nadine, "Das Menü ist da.", "Reto")
+    assert reto.heard == ["Das Menü ist da."]
+
+
 def test_talk_without_a_target_reaches_only_a_related_agent():
     speaker = Ear("Nadine")
     related = Ear("Reto")

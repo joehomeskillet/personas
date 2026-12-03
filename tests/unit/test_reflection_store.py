@@ -40,3 +40,25 @@ def test_disabled_consolidation_stores_one_episode_reflection(monkeypatch) -> No
     assert memory.stored[0]["content"].startswith("Reflected facts:")
     assert memory.stored[0]["simulation_timestamp"] == "2026-12-03T00:00:00"
     assert person._current_episode_event_count == 0
+
+
+def test_a_reflected_fact_is_visible_in_the_episode_prompt() -> None:
+    class Stub:
+        def retrieve_recent_memories(self, max_content_length=None) -> list:
+            return [
+                {
+                    "role": "assistant",
+                    "content": "Reflected facts: The checklist is in the draft folder.",
+                    "type": "information",
+                    "simulation_timestamp": "2026-12-03T00:00:00",
+                },
+                {
+                    "role": "assistant",
+                    "content": {"action": {"type": "TALK", "content": "Das Menü ist da.", "target": "Reto"}},
+                    "simulation_timestamp": "2026-12-03T00:00:00",
+                },
+            ]
+
+    text = TinyPerson._render_recent_episodic_memories_for_prompt(Stub())
+    assert "Reflected facts: The checklist is in the draft folder." in text
+    assert "[ACTION:TALK]" in text

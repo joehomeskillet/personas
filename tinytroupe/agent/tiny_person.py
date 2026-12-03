@@ -391,14 +391,20 @@ class TinyPerson(JsonSerializableRegistry):
                             f"- [STIMULUS:{typ}] from {src}{timestamp_str}: {cnt}{img_note}"
                         )
                 elif role == "assistant":
-                    action = msg.get("content", {}).get("action", {}) or {}
-                    typ = action.get("type", "?")
-                    tgt = action.get("target") or ""
-                    cnt = utils.break_text_at_length(
-                        action.get("content", "") or "", max_length=max_len
-                    )
-                    target_str = f" to {tgt}" if tgt else ""
-                    lines.append(f"- [ACTION:{typ}]{target_str}{timestamp_str}: {cnt}")
+                    content = msg.get("content", {})
+                    if isinstance(content, str):
+                        kind = msg.get("type") or "memory"
+                        cnt = utils.break_text_at_length(content, max_length=max_len)
+                        lines.append(f"- [{kind}]{timestamp_str}: {cnt}")
+                    else:
+                        action = (content or {}).get("action", {}) or {}
+                        typ = action.get("type", "?")
+                        tgt = action.get("target") or ""
+                        cnt = utils.break_text_at_length(
+                            action.get("content", "") or "", max_length=max_len
+                        )
+                        target_str = f" to {tgt}" if tgt else ""
+                        lines.append(f"- [ACTION:{typ}]{target_str}{timestamp_str}: {cnt}")
                 # system messages are ignored in the episodic memory prompt
             except Exception:
                 continue

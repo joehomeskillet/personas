@@ -40,7 +40,7 @@ class TinyCalendar(TinyTool):
         optional_attendees=None,
         start_time=None,
         end_time=None,
-    ) -> None:
+    ) -> dict:
         """Store one event. A CREATE_EVENT dict is accepted as ``date``."""
         if isinstance(date, dict):
             payload = date
@@ -59,17 +59,18 @@ class TinyCalendar(TinyTool):
                 date = start_time[:10]
             else:
                 raise ValueError("A calendar event needs a YYYY-MM-DD date.")
-        self.calendar.setdefault(date, []).append(
-            {
-                "title": title.strip(),
-                "description": description,
-                "owner": owner,
-                "mandatory_attendees": mandatory_attendees,
-                "optional_attendees": optional_attendees,
-                "start_time": start_time,
-                "end_time": end_time,
-            }
-        )
+        event = {
+            "title": title.strip(),
+            "description": description,
+            "owner": owner,
+            "mandatory_attendees": mandatory_attendees,
+            "optional_attendees": optional_attendees,
+            "start_time": start_time,
+            "end_time": end_time,
+            "date": date,
+        }
+        self.calendar.setdefault(date, []).append(event)
+        return event
 
     def find_events(self, year, month, day, hour=None, minute=None) -> list:
         """Events on that day. An hour or minute drops events with no start time."""
@@ -105,14 +106,14 @@ class TinyCalendar(TinyTool):
             return False
         try:
             utils.check_valid_fields(content, _EVENT_KEYS)
-            self.add_event(content)
+            event = self.add_event(content)
         except ValueError:
             return False
         # The event stays stored even when a notice cannot be delivered.
-        self._notify_attendees(agent, content)
+        self._notify_attendees(agent, event)
         return True
 
-    def _notify_attendees(self, agent: object, content: dict) -> None:
+    def _notify_attendees(self, agent: object, event: dict) -> None:
         """Tell attendees who are already in the owner's environment."""
         if agent is None:
             return
@@ -124,7 +125,7 @@ class TinyCalendar(TinyTool):
         names: list[str] = []
         seen: set[str] = set()
         for key in ("mandatory_attendees", "optional_attendees"):
-            values = content.get(key)
+            values = event.get(key)
             if not isinstance(values, list):
                 continue
             for value in values:
@@ -135,23 +136,39 @@ class TinyCalendar(TinyTool):
                     continue
                 seen.add(name)
                 names.append(name)
-        title = content.get("title")
-        title = title.strip() if isinstance(title, str) else ""
-        when_bits: list[str] = []
-        for key in ("date", "start_time"):
-            value = content.get(key)
-            if isinstance(value, str) and value.strip():
-                when_bits.append(value.strip())
-        notice = f"Calendar: {title} on {' '.join(when_bits)}."
+        title = event.get("title") if isinstance(event.get("title"), str) else ""
+        date = event.get("date") if isinstance(event.get("date"), str) else ""
+        start = event.get("start_time") if isinstance(event.get("start_time"), str) else ""
+        start = start.strip()
+        when = start if date and start.startswith(date) else " ".join(part for part in (date, start) if part)
+        notice = f"Calendar: {title} on {when}."
+        from tinytroupe.agent.recall import disclosure_violations
+
+        violations = disclosure_violations(getattr(agent, "_persona", None), notice)
+        if violations:
+            self._tell(
+                agent,
+                "socialize",
+                "You cannot say that here. It would disclose: " + "; ".join(violations) + ".",
+            )
+            return
         for name in names:
+            other = None
             try:
                 other = lookup(name)
-                listen = getattr(other, "listen", None)
-                if not callable(listen):
-                    continue
-                listen(notice, source=agent)
-            except (AttributeError, TypeError):
+            except (AttributeError, TypeError, ValueError):
                 continue
+            self._tell(other, "listen", notice, source=agent)
+
+    def _tell(self, agent: object, method: str, text: str, source: object = None) -> None:
+        """One failed notice must not retry the stored event."""
+        action = getattr(agent, method, None)
+        if not callable(action):
+            return
+        try:
+            action(text, source=source if source is not None else agent)
+        except Exception:
+            logger.warning("Calendar %s was not delivered.", method)
 
     def actions_definitions_prompt(self) -> str:
         prompt = """

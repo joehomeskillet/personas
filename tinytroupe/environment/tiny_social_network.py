@@ -42,11 +42,11 @@ class TinySocialNetwork(TinyWorld):
 
         logger.debug(f"Adding relation {name} between {agent_1.name} and {agent_2.name}.")
 
-        # agents must already be in the environment, if not they are first added
+        # Register through add_agent so the name index matches the relation.
         if agent_1 not in self.agents:
-            self.agents.append(agent_1)
+            self.add_agent(agent_1)
         if agent_2 not in self.agents:
-            self.agents.append(agent_2)
+            self.add_agent(agent_2)
 
         if name in self.relations:
             self.relations[name].append((agent_1, agent_2))
